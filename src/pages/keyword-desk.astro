@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site.ts'
+import Text from '../layouts/Text.astro'
+---
+
+<Text
+  title="Risen Keyword Desk — keyword research for my own products"
+  description="Risen Keyword Desk is an internal tool that looks up how often people search for a topic, so that guides for my own websites and apps answer real questions."
+  heading="Risen Keyword Desk"
+  back={{ href: '/', label: site.domain }}
+>
+  <p>
+    Risen Keyword Desk is an internal research tool. It looks up how often people search for a topic, finds related
+    phrases and shows how my own websites appear in search, so that the guides I write for my products answer questions
+    people actually ask.
+  </p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Requests historical search volumes and keyword ideas from the Google Ads API, by country and language.</li>
+    <li>Reads Search Console performance data for websites I own.</li>
+    <li>Compares both with the pages those websites already have, and lists topics worth writing about or improving.</li>
+  </ul>
+
+  <h2>What it does not do</h2>
+  <ul>
+    <li>It does not create, change or manage advertising campaigns.</li>
+    <li>It does not publish anything: a person decides what to write and publishes it.</li>
+    <li>It is not offered to the public. There is no sign-up, no sign-in with Google and no access to anybody else's account.</li>
+  </ul>
+
+  <h2>Who uses it</h2>
+  <p>
+    Only its developer, {site.name}, for products such as <a href="https://frameplayer.app">Frame Player</a> and{' '}
+    <a href="https://loudometer.com">Loudometer</a>.
+  </p>
+
+  <h2>Privacy and contact</h2>
+  <p>
+    What the tool reads, where it is kept and who can see it is described in the{' '}
+    <a href="/keyword-desk/privacy">Risen Keyword Desk privacy policy</a>. Questions go to{' '}
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</Text>

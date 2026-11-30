@@ -15,11 +15,14 @@ interface Props {
   noindex?: boolean
   /** Keep the ASCII object at every width, not only where the landing has room beside its copy. */
   objectAlways?: boolean
+  /** A page of text: no script of any kind, neither the boot script nor the page counter. */
+  plain?: boolean
 }
 
-const { title = site.title, description = site.description, noindex = false, objectAlways = false } = Astro.props
+const { title = site.title, description = site.description, noindex = false, objectAlways = false, plain = false } = Astro.props
 
-const canonical = new URL(Astro.url.pathname, Astro.site)
+/* The file is keyword-desk.html and the address is /keyword-desk. */
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
 const ogImage = new URL('/og.png', Astro.site)
 const preview = import.meta.env.SITE_PREVIEW === '1'
 
@@ -91,7 +94,7 @@ if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion: 
   ASCII layer's failures (scripts/off.ts) can come before the counter does,
   and wait for it.
 */
-const analytics = import.meta.env.PROD && !preview
+const analytics = import.meta.env.PROD && !preview && !plain
 const rybbit = `addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
   const s = document.createElement('script')
   s.src = '${ANALYTICS_SRC}'
@@ -149,19 +152,21 @@ const rybbit = `addEventListener('load', () => (window.requestIdleCallback || se
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={dmMono} as="font" type="font/woff2" crossorigin />
-    <script is:inline set:html={boot} />
+    {!plain && <script is:inline set:html={boot} />}
     {analytics && <script is:inline data-analytics set:html={rybbit} />}
   </head>
   <body>
     <slot />
-    <script>
-      /* The console's greeting (scripts/hello.ts): after `load`, in idle time, so
-         nothing the reader came for waits on it. */
-      addEventListener('load', () =>
-        (window.requestIdleCallback || setTimeout)(() => {
-          import('../scripts/hello.ts').then((m) => m.hello()).catch(() => {})
-        }),
-      )
-    </script>
+    {!plain && (
+      <script>
+        /* The console's greeting (scripts/hello.ts): after `load`, in idle time, so
+           nothing the reader came for waits on it. */
+        addEventListener('load', () =>
+          (window.requestIdleCallback || setTimeout)(() => {
+            import('../scripts/hello.ts').then((m) => m.hello()).catch(() => {})
+          }),
+        )
+      </script>
+    )}
   </body>
 </html>

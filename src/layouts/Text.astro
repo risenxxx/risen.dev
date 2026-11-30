@@ -1,0 +1,81 @@
+---
+import Footer from '../components/Footer.astro'
+import Page from './Page.astro'
+
+/* A page of plain reading: a heading, paragraphs and lists in one column. */
+interface Props {
+  title: string
+  description: string
+  heading: string
+  back: { href: string; label: string }
+}
+
+const { title, description, heading, back } = Astro.props
+---
+
+<Page title={title} description={description} plain>
+  <main class="text">
+    <a class="back" href={back.href}>{back.label}</a>
+    <h1 class="h-section">{heading}</h1>
+    <slot />
+  </main>
+  <Footer />
+</Page>
+
+<style>
+  .text {
+    max-width: calc(68ch + 2 * var(--gut));
+    margin-inline: auto;
+    padding: 72px var(--gut) 96px;
+    color: var(--fg2);
+    line-height: 1.65;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--fg3);
+  }
+
+  .back:hover {
+    color: var(--fg);
+  }
+
+  .text :global(h1) {
+    color: var(--fg);
+  }
+
+  .text :global(h2) {
+    margin-top: 40px;
+    font-size: 20px;
+    color: var(--fg);
+  }
+
+  .text :global(p),
+  .text :global(ul) {
+    margin-top: 14px;
+  }
+
+  .text :global(ul) {
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  .text :global(li) {
+    display: list-item;
+    list-style: disc outside;
+  }
+
+  .text :global(li + li) {
+    margin-top: 6px;
+  }
+
+  .text :global(p a),
+  .text :global(li a) {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

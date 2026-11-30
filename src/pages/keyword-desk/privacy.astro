@@ -1,0 +1,74 @@
+---
+import { site } from '../../data/site.ts'
+import Text from '../../layouts/Text.astro'
+---
+
+<Text
+  title="Privacy policy — Risen Keyword Desk"
+  description="What Risen Keyword Desk reads from Google services, how it is used, where it is stored, who it is shared with and how to have it deleted."
+  heading="Risen Keyword Desk privacy policy"
+  back={{ href: '/keyword-desk', label: 'Risen Keyword Desk' }}
+>
+  <p>Effective 30 November 2026.</p>
+  <p>
+    <a href="/keyword-desk">Risen Keyword Desk</a> is an internal tool developed and used by {site.name}. It has no
+    public accounts and does not ask visitors to sign in.
+  </p>
+
+  <h2>Google data the tool accesses</h2>
+  <ul>
+    <li>
+      <strong>Google Ads API:</strong> keyword ideas, historical search volumes, competition and bid estimates, requested
+      through the developer's own Google Ads account.
+    </li>
+    <li>
+      <strong>Search Console:</strong> search queries, pages, countries, devices, clicks, impressions and positions for
+      websites the developer owns. Google does not include the identity of the people who searched.
+    </li>
+  </ul>
+  <p>
+    Access goes through service accounts that belong to the developer. The tool does not access the Google accounts,
+    mail, files or advertising data of other people.
+  </p>
+
+  <h2>How the data is used</h2>
+  <p>
+    Only to choose and improve topics for the developer's own websites and apps. It is not used for advertising to
+    individuals, for profiling or to identify anybody.
+  </p>
+
+  <h2>Where it is stored</h2>
+  <p>
+    In a private Google BigQuery project located in the European Union, encrypted at rest by Google Cloud. Access is
+    limited to the developer and to the service accounts the tool runs under.
+  </p>
+
+  <h2>Who it is shared with</h2>
+  <ul>
+    <li>Google Cloud, which stores and processes it.</li>
+    <li>GitHub, whose servers run the scheduled data collection.</li>
+    <li>
+      AI assistants used by the developer, from providers such as Anthropic and OpenAI, which receive the rows needed
+      to answer the developer's questions about topics.
+    </li>
+  </ul>
+  <p>The data is not sold, rented or published, and is not passed to anybody else unless the law requires it.</p>
+
+  <h2>Retention and deletion</h2>
+  <p>
+    Data is kept while it is useful for comparing periods and is deleted when the tool is no longer used. Access can be
+    withdrawn at any time by removing the service accounts in Google Ads and Search Console.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    The pages about Risen Keyword Desk run no scripts. The rest of {site.domain} counts visits with Rybbit, a web analytics
+    service, which has no connection to the tool's data.
+  </p>
+
+  <h2>Changes and contact</h2>
+  <p>
+    Changes to this policy are published on this page with a new date. Questions and requests for deletion:{' '}
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</Text>
