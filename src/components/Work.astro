@@ -141,10 +141,10 @@ import Stage from './Stage.astro'
     object="gift"
     title="Gift Fight"
     meta={['Real-time multiplayer', 'Telegram Mini App']}
-    blurb="A real-time game inside Telegram where players bet collectible gifts against each other, and anyone who played a round can check afterwards that it was fair. Built with a business partner and run in production end to end."
+    blurb="A real-time PvP game inside Telegram, a short-term experiment built in my spare time. Anyone who played a round can check afterwards that it was fair. Launched to about 1,500 players and run in production end to end."
     bullets={[
       'No game is lost mid-round: a round in progress survives a server restart or a new release (Temporal).',
-      'Play is live, and crypto payments run through separate services that never settle the same bet twice.',
+      'Play is live, and payments in TON and Telegram Stars run through separate services that never settle the same payment twice.',
       'Game events go to the analytics through Kafka (Redpanda) into ClickHouse, verified on 1M events without loss or duplicates.',
     ]}
     metrics={[
