@@ -1,7 +1,7 @@
 # risen.dev
 
-One static page: who is writing it, the solo products worth a screen each, the
-engineering behind them, and the path from a plan to running infrastructure. Astro, no framework
+One static page: who is writing it, the projects worth a screen each and what
+their numbers said, and the engineering behind them. Astro, no framework
 runtime, deployed to Cloudflare by GitHub Actions on every push to `master`.
 
 ## Running it
@@ -30,7 +30,7 @@ npm run typecheck  # astro check
 **Product previews are drawn, not captured.** Each one is rebuilt from that
 product's own source — Tolkly's widget is its `styles.ts` and its strings in
 the order its answer pipeline sends them, Frame Player's control glyphs are the
-paths out of `Controls.svelte`, DeskVolt's rows are the geometry in
+paths out of `bar-icons.ts`, DeskVolt's rows are the geometry in
 `render.rs`, Gift Fight's wheel is its real sector arithmetic. A screenshot
 would go stale and would say nothing about how the page itself is built.
 
@@ -69,9 +69,8 @@ the stills inside the previews are set as glyphs the pointer uncovers.
 The object needs room, and the sections make it under `html.ascii-object`, each
 in its own component: Open source gives up its fill, the reference figure's
 boxes take the page's surface and its delivery steps keep clear of the right
-lane, Tolkly's and Tuned's copy wraps round a column the object rides
-inside, Gift Fight's phone stands to the left of its column and the object
-rides the strip beside it,
+lane, Tolkly's and Gift Fight's copy wraps round a column the object rides
+inside, under Frame Player's and Tuned's previews there is room for it to hang,
 and from 1400 px down every project row stacks with a column free down the
 right. Below 1000 px there is no room beside the copy, and the object stays
 away. The classes are set by the inline script before the first paint, so
@@ -100,14 +99,15 @@ second, so a single convention avoids a literal `&nbsp;` appearing on the page.
 **The page leads with a person, not a claim.** The heading names one engineer
 before it claims anything, the copy is in the first person, and the mark in the
 bar is a name rather than the domain — the domain is already in the address
-bar and it says nothing about who wrote this. Directly under the hero, where a
-strip of four big figures used to sit, there is a log: what I am on now and what
+bar and it says nothing about who wrote this. The work comes straight after it, because
+what was built is what a reader came to judge. After the work, where a strip of
+four big figures used to sit under the hero, there is a log: what I am on now and what
 I have put down, each line dated and linked. Four figures in a row under a hero
 is what a pricing page does, and a page about a person should be the one kind of
 page that admits time passes. Nothing on the page counts the products either:
 the number would be the number with a section here, which is neither the number
 built nor the number shipped, and a figure that is wrong in both directions is
-worth less than no figure. The figures were not lost — 5.5M is in the log and
+worth less than no figure. The figures were not lost — 7.4M is in the log and
 again beside the library it belongs to, the years are in the hero sentence.
 
 **The portrait is the only photograph.** Everything else on the page is drawn,

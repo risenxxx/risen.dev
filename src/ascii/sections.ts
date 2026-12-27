@@ -73,7 +73,7 @@ export interface Section {
 /* On a tablet every project row stacks and the object rides a column down
    the right of the copy, from the top of the mock to the row's bottom
    padding; the desktop's floats and hangers are switched off. */
-/* Tolkly and Tuned ride a column down the copy at 0.62 of the viewport:
+/* Tolkly and Gift Fight ride a column down the copy at 0.62 of the viewport:
    the section hands the object on once its bottom is three quarters of the
    way down the screen, so a ride point higher than this would reach the
    column's top only as the section was leaving, and the object would barely
@@ -151,7 +151,7 @@ export const SECTIONS: readonly Section[] = [
     key: 'tuned',
     hex: INK,
     shape: 'tunedlogo',
-    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, tablet: ROW_TABLET },
+    glide: { y: 0.8, size: 0.62, under: '.shot', tablet: ROW_TABLET },
   },
   {
     key: 'frame',
@@ -163,10 +163,7 @@ export const SECTIONS: readonly Section[] = [
     key: 'gift',
     hex: INK,
     shape: 'dice',
-    // The phone is a third of its column wide: it stands to the left and
-    // the die rides the strip beside it, down the phone's height. Capped so
-    // a tall screen does not grow it past the strip's 330-odd px.
-    glide: { y: 'pin', size: 0.72, maxPx: 290, topFrom: '.shot', bottom: 56, at: 0.5, strip: true, tablet: { ...ROW_TABLET, strip: undefined } },
+    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, tablet: ROW_TABLET },
   },
   {
     key: 'dub',

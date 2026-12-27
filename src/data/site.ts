@@ -3,9 +3,9 @@
 export const site = {
   name: 'Evgenii Zakharov',
   domain: 'risen.dev',
-  title: 'Evgenii Zakharov — full-stack & platform engineer',
+  title: 'Evgenii Zakharov, full-stack product engineer',
   description:
-    'Full-stack & platform engineer across every layer: the interface, the services behind it and the infrastructure they run on. Seven years of it inside product teams, and solo products running in production.',
+    'Full-stack product engineer: TypeScript, React and Node.js, from an idea to people using it. Seven years in product teams, and projects of my own running in production.',
   email: 'to@risen.dev',
   /* Half an hour on the calendar; the booking form asks what it is about. */
   call: 'https://cal.com/risenx/intro',
@@ -46,8 +46,8 @@ export const contacts = [
 /* In the order the sections come in. Each label is the last part of that
    section's path, so the tab and the path above the heading read the same. */
 export const nav = [
-  { href: '#architecture', label: 'architecture' },
   { href: '#work', label: 'work' },
+  { href: '#architecture', label: 'architecture' },
   { href: '#stack', label: 'stack' },
   { href: '#contact', label: 'contact' },
 ] as const

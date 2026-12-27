@@ -1,10 +1,11 @@
 ---
 /*
-  What replaced the strip of four big numbers that used to sit here.
+  What replaced the strip of four big numbers that used to sit under the hero.
+  It comes after the work now: a reader meets what was built before its dates.
 
   That strip was the one element on the page that belonged to a product rather
   than to a person — four figures in a row under a hero is what a pricing page
-  does. The numbers themselves are not lost: 5.5M is in the log below and again
+  does. The numbers themselves are not lost: 7.4M is in the log below and again
   beside the library it belongs to, and the years are in the hero sentence.
 
   A log admits that time passes, which is the thing a landing page never does
@@ -15,7 +16,7 @@
 
 /* Bumped by hand when a line below changes. A date that drifts out of step
    with the list is worse than no date. */
-const updated = '2026-11-06'
+const updated = '2026-12-27'
 
 /** Every link in the log leaves the page, so every one opens in a new tab. */
 const out = (html: string): string => html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
@@ -42,7 +43,7 @@ const entries = [
   {
     when: 'now',
     live: true,
-    body: 'Shipping <a href="https://frameplayer.app">Frame Player</a> — a 4K HDR file cast to a television with no re-encode, on Windows and macOS.',
+    body: 'Shipping <a href="https://frameplayer.app">Frame Player</a>, an open-source video player with 3,000+ users. Version 2, now in beta, dropped the web view and uses a third of the processor time on Windows.',
   },
   {
     when: 'now',
@@ -51,7 +52,7 @@ const entries = [
   },
   {
     when: '2024–2026',
-    body: 'Senior full-stack engineer at X5 Group, Russia’s largest food retailer — SSR Next.js and a BFF over FastAPI services for a recipe platform at 7.5M monthly active users: mobile pages 15–25 Lighthouse points faster, a third less JavaScript, cached pages in 100–200 ms instead of a 700–800 ms render.',
+    body: 'Senior full-stack engineer at X5 Group, Russia’s largest food retailer — SSR Next.js and a BFF over FastAPI services for a UGC platform at 7.5M monthly users: mobile pages 15–25 Lighthouse points faster, a third less JavaScript, cached pages in 100–200 ms instead of a 700–800 ms render.',
   },
   {
     when: '2025',
@@ -59,7 +60,7 @@ const entries = [
   },
   {
     when: '2024',
-    body: 'Handed <a href="https://github.com/BenLorantfy/nestjs-zod">nestjs-zod</a> to a new maintainer. Still the ecosystem default at 5.5M installs a month.',
+    body: 'Handed <a href="https://github.com/BenLorantfy/nestjs-zod">nestjs-zod</a> to a new maintainer. Still the ecosystem default at 7.4M installs a month.',
   },
   {
     when: '2021–2024',
@@ -71,7 +72,7 @@ const entries = [
   },
   {
     when: '2019–2021',
-    body: 'Full-stack at Winterfell Hotels — internal systems for a hotel chain: a CRM the front desk used daily, a room-by-date booking grid with drag-and-drop reservations, and fiscal receipt printing with retries and reconciliation. Where the seven years start.',
+    body: 'Winterfell Hotels, internal systems for a hotel chain: a CRM the front desk used daily, with a room-by-date booking grid, drag-and-drop reservations and payments with fiscal receipts. Where the seven years start.',
   },
 ]
 ---
