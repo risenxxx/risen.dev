@@ -22,14 +22,13 @@ import Stage from './Stage.astro'
   import below.
 
   The rows alternate, preview on the left then on the right: Tolkly, Frame
-  Player, Tuned, Gift Fight. The side decides where the ASCII object can live
+  Player, Gift Fight, Tuned. The side decides where the ASCII object can live
   (src/ascii/sections.ts): with the copy on the right it rides a column down
-  the copy's right edge, as in Tolkly and Tuned; with the copy on the left the
-  preview has the right edge, and the object hangs under it, as in Frame
-  Player, or, beside a preview as narrow as Gift Fight's phone, rides the
-  strip it leaves. A row that changes side changes its place there too.
-  dubsync, if it comes back after Gift Fight, comes back with its preview on
-  the left, and so with a column rather than the hung place it has now.
+  the copy's right edge, as in Tolkly and Gift Fight; with the copy on the left
+  the preview has the right edge, and the object hangs under it, as in Frame
+  Player and Tuned. A row that changes side changes its place there too.
+  dubsync, if it comes back after Tuned, comes back with its preview on the
+  left, and so with a column rather than the hung place it has now.
 */
 // import DubsyncMock from './mocks/Dubsync.astro'
 ---
@@ -38,7 +37,7 @@ import Stage from './Stage.astro'
   <div class="wrap intro">
     <h2 class="h-section" data-path="~/work" data-reveal>Selected work</h2>
     <p class="lede">
-      Each taken from a blank plan to production, with a link to the source wherever the source is public.
+      Each one taken from an idea to production: who it is for, what it does for them, and what the numbers said.
     </p>
   </div>
 
@@ -52,6 +51,11 @@ import Stage from './Stage.astro'
       'Every answer links to the page it came from and quotes the line behind it. On twenty questions about GrowthBook’s docs it got all 15 they cover right and declined all 5 they do not.',
       'What the rules do not cover goes to a person, in the inbox or the team’s Telegram, with the order number already attached.',
       'Takes the site’s colours, font and corners by itself. Installs with a short snippet, and the chat loads only when opened.',
+    ]}
+    metrics={[
+      { value: '92 of 94', note: 'handoffs to a person decided right' },
+      { value: '20 of 20', note: 'questions on GrowthBook’s docs handled right' },
+      { value: '617 ms', note: 'median response, was 1,100' },
     ]}
     stack={[
       { label: 'TypeScript' },
@@ -67,46 +71,83 @@ import Stage from './Stage.astro'
   </Project>
 
   <Project
-    accent="#818cf8"
+    accent="#f0843a"
     object="frame"
     title="Frame Player"
     meta={['Media playback', 'Windows and macOS']}
-    blurb="A video player that sends a 4K HDR film to the television exactly as it is, with no loss of quality, while the app on the computer stays a working remote. Torrents play while they are still downloading."
+    blurb="A free, open-source video player with 3,000+ users. It sends a 4K HDR film to the television exactly as it is, while the app on the computer stays a working remote. Torrents play while they are still downloading."
     bullets={[
-      'One interface for Windows and macOS, drawn as a web page over a native video engine. On macOS the engine (libmpv) could not sit inside another window at all, so I patched it.',
-      'Hovering the timeline shows the exact frame under the cursor. The usual shortcut showed the wrong scene 60% of the time; the player now measures each file and gets it right.',
+      'Version 2, now in beta, draws its interface without a web view. 4K in fullscreen on Windows takes a third of the processor time it used to.',
+      'Hovering the timeline shows the exact frame under the cursor. The usual shortcut showed the wrong scene 60% of the time.',
+      'Bugs and ideas can be sent from the player itself, without a GitHub account.',
     ]}
     metrics={[
-      { value: '2 platforms', note: 'signed, updates itself' },
-      { value: '0 re-encodes', note: 'the television gets the original' },
+      { value: '3,000+', note: 'users' },
+      { value: '180+', note: 'releases since August' },
       {
         value:
-          '60% <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> 0',
-        note: 'previews showing the wrong frame',
+          '15.9% <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> 5.1%',
+        note: 'of one core, 4K fullscreen on Windows',
       },
     ]}
     stack={[
       { label: 'Rust' },
-      { label: 'Tauri 2' },
-      { label: 'Svelte 5' },
       { label: 'TypeScript' },
-      { label: 'FFmpeg' },
+      { label: 'Svelte 5' },
       { label: 'libmpv' },
+      { label: 'FFmpeg' },
       { label: 'Chromecast / DLNA' },
     ]}
     links={[
       { label: 'Website', href: 'https://frameplayer.app', icon: 'u-external' },
-      { label: 'Codebase', href: 'https://github.com/risenxxx/frame-player', icon: 'b-github' },
+      { label: 'Codebase', href: 'https://github.com/frameplayer/frame-player', icon: 'b-github' },
       { label: 'Write-up (RU)', href: 'https://habr.com/ru/articles/1089272/', icon: 'u-external' },
       {
         label: 'Download latest release',
-        href: 'https://github.com/risenxxx/frame-player/releases/latest',
+        href: 'https://github.com/frameplayer/frame-player/releases/latest',
         icon: 'u-download',
       },
     ]}
     reverse
   >
     <Stage bare><FramePlayerMock /></Stage>
+  </Project>
+
+  <Project
+    accent="#a8ff35"
+    object="gift"
+    title="Gift Fight"
+    meta={['Real-time multiplayer', 'Telegram Mini App']}
+    blurb="A real-time PvP game inside Telegram, built with a business partner. Launched to about 1,500 players, then closed on the funnel data: free channels brought players who did not pay."
+    bullets={[
+      'Funnels on Rybbit and ClickHouse showed where players came from and who paid.',
+      'No game is lost mid-round: a round in progress survives a server restart or a new release (Temporal). Anyone who played one can check afterwards that it was fair.',
+      'Play is live, and payments in TON and Telegram Stars run through separate services that never settle the same payment twice.',
+    ]}
+    metrics={[
+      { value: '~1,500', note: 'players at launch' },
+      { value: '120 ms', note: 'to reach players, 300 at once, in load tests' },
+      { value: 'every round', note: 'survives a release' },
+    ]}
+    stack={[
+      { label: 'TypeScript' },
+      { label: 'React' },
+      { label: 'Hono' },
+      { label: 'PostgreSQL' },
+      { label: 'Temporal' },
+      { label: 'ClickHouse' },
+      { label: 'Socket.IO' },
+      { label: 'Kubernetes' },
+      { label: 'Pulumi' },
+    ]}
+    links={[
+      { label: 'Codebase', href: 'https://github.com/gift-fight/gift-fight', icon: 'b-github' },
+      { label: 'Infrastructure', href: 'https://github.com/gift-fight/gift-fight-infra', icon: 'b-github' },
+    ]}
+  >
+    <Stage bare w={700} h={776}>
+      <GiftFightMock />
+    </Stage>
   </Project>
 
   <Project
@@ -132,47 +173,9 @@ import Stage from './Stage.astro'
       { label: 'Kubernetes' },
     ]}
     links={[{ label: 'Website', href: 'https://tunedhq.io', icon: 'u-external' }]}
-  >
-    <Stage bare h={532}><TunedMock /></Stage>
-  </Project>
-
-  <Project
-    accent="#a8ff35"
-    object="gift"
-    title="Gift Fight"
-    meta={['Real-time multiplayer', 'Telegram Mini App']}
-    blurb="A real-time PvP game inside Telegram, a short-term experiment built in my spare time. Anyone who played a round can check afterwards that it was fair. Launched to about 1,500 players and run in production end to end."
-    bullets={[
-      'No game is lost mid-round: a round in progress survives a server restart or a new release (Temporal).',
-      'Play is live, and payments in TON and Telegram Stars run through separate services that never settle the same payment twice.',
-      'Game events go to the analytics through Kafka (Redpanda) into ClickHouse, verified on 1M events without loss or duplicates.',
-    ]}
-    metrics={[
-      { value: '120 ms', note: 'to reach players, 300 at once' },
-      { value: 'every round', note: 'survives a release' },
-      { value: '~1,500', note: 'players at launch' },
-    ]}
-    note="Closed in 2025 on purpose: the data showed free channels bringing players who did not pay, so it was shut down rather than kept going. The code and the cluster are still the work."
-    stack={[
-      { label: 'TypeScript' },
-      { label: 'React' },
-      { label: 'Hono' },
-      { label: 'PostgreSQL' },
-      { label: 'Temporal' },
-      { label: 'Kafka (Redpanda)' },
-      { label: 'Socket.IO' },
-      { label: 'Kubernetes' },
-      { label: 'Pulumi' },
-    ]}
-    links={[
-      { label: 'Codebase', href: 'https://github.com/gift-fight/gift-fight', icon: 'b-github' },
-      { label: 'Infrastructure', href: 'https://github.com/gift-fight/gift-fight-infra', icon: 'b-github' },
-    ]}
     reverse
   >
-    <Stage bare w={700} h={776}>
-      <GiftFightMock />
-    </Stage>
+    <Stage bare h={532}><TunedMock /></Stage>
   </Project>
 
   {
