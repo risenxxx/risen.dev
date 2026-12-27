@@ -92,6 +92,10 @@ const ROW_TABLET: Partial<Place> = {
   front: false,
 }
 
+/* The lane grows with the screen's height while the copy's column does not:
+   past this it would squeeze the copy into a ribbon on a tall screen. */
+const LANE_MAX = 290
+
 /* The two card sections keep two thirds of the width on a tablet and the
    object rides the right third, from the heading's top down. */
 const CARDS_TABLET = (size: number, maxPx: number): Partial<Place> => ({
@@ -145,13 +149,15 @@ export const SECTIONS: readonly Section[] = [
     key: 'tolkly',
     hex: INK,
     shape: 'tolklylogo',
-    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, tablet: ROW_TABLET },
+    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, maxPx: LANE_MAX, tablet: ROW_TABLET },
   },
   {
     key: 'tuned',
     hex: INK,
     shape: 'tunedlogo',
-    glide: { y: 0.8, size: 0.62, under: '.shot', tablet: ROW_TABLET },
+    // Its copy is short, so there is no room under the preview: the object
+    // rides a column between the copy and the preview instead.
+    glide: { y: 0.3, size: 0.62, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, maxPx: LANE_MAX, tablet: ROW_TABLET },
   },
   {
     key: 'frame',
@@ -163,7 +169,7 @@ export const SECTIONS: readonly Section[] = [
     key: 'gift',
     hex: INK,
     shape: 'dice',
-    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, tablet: ROW_TABLET },
+    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, maxPx: LANE_MAX, tablet: ROW_TABLET },
   },
   {
     key: 'dub',

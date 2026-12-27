@@ -70,7 +70,7 @@ const column = glide?.column
 const strip = !column && !!glide?.strip
 const laneSize = glide?.size ?? 1
 /* The object's width, which the lane is sized from (see the style below). */
-const lane = column ? `calc(100vh * ${(OBJECT_SIZE * laneSize).toFixed(3)})` : undefined
+const lane = column ? `min(100vh * ${(OBJECT_SIZE * laneSize).toFixed(3)}, ${glide?.maxPx ?? 9999}px)` : undefined
 ---
 
 <section

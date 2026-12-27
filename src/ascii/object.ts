@@ -124,11 +124,12 @@ export async function mountObject(opts: ObjectOptions = {}): Promise<AsciiObject
     const f = document.createElement('span')
     f.className = 'ascii-float'
     f.setAttribute('aria-hidden', 'true')
-    const w = Math.round(innerHeight * o.size * g.size)
+    const w = Math.round(Math.min(innerHeight * o.size * g.size, g.maxPx ?? Infinity))
     f.style.width = `${w}px`
     if (g.lift) f.style.top = `${-g.lift}px`
-    // On the page's right edge, where the object stands.
-    f.style.right = `${Math.round(copy.getBoundingClientRect().right - rightEdge())}px`
+    // On the page's right edge, where the object stands; in a reversed row
+    // that edge is the preview's, so it stands on the copy's own.
+    f.style.right = el.classList.contains('reverse') ? '0px' : `${Math.round(copy.getBoundingClientRect().right - rightEdge())}px`
     copy.prepend(f)
     const lim = el.querySelector<HTMLElement>(g.column.sel)
     const top = f.getBoundingClientRect().top
