@@ -156,8 +156,8 @@ export const SECTIONS: readonly Section[] = [
     hex: INK,
     shape: 'tunedlogo',
     // Its copy is short, so there is no room under the preview: the object
-    // rides a column between the copy and the preview instead.
-    glide: { y: 0.3, size: 0.62, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, maxPx: LANE_MAX, tablet: ROW_TABLET },
+    // rides a column on the page's right edge, and the preview moves left.
+    glide: { y: 0.3, size: 0.72, column: { sel: '.links', edge: 'bottom' }, at: 0.62, lift: 24, maxPx: LANE_MAX, tablet: ROW_TABLET },
   },
   {
     key: 'frame',

@@ -312,6 +312,16 @@ const lane = column ? `min(100vh * ${(OBJECT_SIZE * laneSize).toFixed(3)}, ${gli
       padding-right: calc(var(--lane) + 20px);
     }
 
+    /* A reversed row has the preview on that edge: the lane is the preview's
+       to give, so it moves left and the object keeps to its one vertical. */
+    :global(html.ascii-object) .reverse.ascii-wide .shot {
+      margin-right: calc(var(--lane) + 20px);
+    }
+
+    :global(html.ascii-object) .reverse.ascii-wide .copy > * {
+      padding-right: 0;
+    }
+
     :global(html.ascii-object) .ascii-wide .copy > .metrics {
       max-width: none;
     }
