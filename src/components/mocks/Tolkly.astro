@@ -200,8 +200,8 @@
 
           <div class="compose">
             <span class="field">
-              <span class="ph ph-ask">Write a question…</span>
-              <span class="ph ph-op">Message to the operator…</span>
+              <span class="hint hint-ask">Write a question…</span>
+              <span class="hint hint-op">Message to the operator…</span>
               <span class="line q1"><span>How do I return an item?</span></span>
               <span class="line q2"><span>Can you deliver to a pickup locker? It's for order 48213.</span></span>
             </span>
@@ -925,16 +925,16 @@
     overflow: hidden;
   }
 
-  .ph {
+  .hint {
     color: var(--tk-muted);
   }
 
   /* Empty between the two questions; in waiting mode it addresses the operator. */
-  .ph-ask {
+  .hint-ask {
     opacity: calc((1 - var(--full)) * (1 - var(--waiting)));
   }
 
-  .ph-op {
+  .hint-op {
     opacity: var(--waiting);
   }
 
