@@ -4,8 +4,10 @@
   corner of somebody else's site.
 
   The site is Shelf, a shop Tolkly's own landing uses as an example
-  (apps/server/src/landing/copy.ts): its colours, its corner radius and the
-  question about returns are that example's. The widget is drawn from
+  (apps/server/src/landing/copy.ts): its corner radius and the question about
+  returns are that example's. Its colours are not: the example is a light shop
+  with a brick accent, and here it is a dark teal one with a mint accent, to
+  sit on this dark page without taking the page's amber. The widget is drawn from
   packages/widget/src/styles.ts at its real size — the 380 px window, the
   56 px launcher, the 14/20 type, the 12 px corners a 12 px site gets — and
   scaled as one piece, so its proportions stay the product's. Its accent, font
@@ -295,7 +297,7 @@
     flex-direction: column;
     border-radius: 14px;
     overflow: hidden;
-    background: #fff6f2;
+    background: #0f1a1c;
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: var(--sh-mock);
   }
@@ -352,10 +354,11 @@
     font-size: 11px;
   }
 
-  /* Shelf, as the landing draws it: a warm paper, a brick accent, 12 px corners. */
+  /* Shelf after dark: a deep teal, a mint accent, 12 px corners. */
   .site {
-    --s-fg: #2a1712;
-    --s-acc: #c8401f;
+    --s-fg: #e6f0ef;
+    --s-acc: #45c9a5;
+    --s-muted: #9db3b2;
     position: relative;
     flex: 1;
     padding: 18px 22px;
@@ -368,7 +371,7 @@
     align-items: center;
     gap: 26px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(42, 23, 18, 0.1);
+    border-bottom: 1px solid rgba(230, 240, 239, 0.1);
     white-space: nowrap;
   }
 
@@ -391,7 +394,7 @@
     display: flex;
     gap: 18px;
     font-size: 12.5px;
-    color: rgba(42, 23, 18, 0.7);
+    color: var(--s-muted);
   }
 
   .s-h {
@@ -406,7 +409,7 @@
   .s-p {
     margin-top: 12px;
     font-size: 13.5px;
-    color: rgba(42, 23, 18, 0.72);
+    color: var(--s-muted);
   }
 
   .s-cta {
@@ -417,7 +420,7 @@
     padding: 0 16px;
     border-radius: 12px;
     background: var(--s-acc);
-    color: #fff;
+    color: #06201a;
     font-size: 13px;
     font-weight: 600;
   }
@@ -436,12 +439,12 @@
     flex: none;
     padding: 12px 14px;
     border-radius: 12px;
-    background: #fbefe9;
+    background: #182628;
   }
 
   .s-blocks small {
     font-size: 11.5px;
-    color: rgba(42, 23, 18, 0.65);
+    color: var(--s-muted);
   }
 
   .s-blocks b {
@@ -458,15 +461,15 @@
   */
   .corner {
     /* The site's theme, as the widget reads it: its accent and its text
-       colour, its surface, its radius, its font. The rest are the widget's
-       own light defaults. */
-    --tk-accent: #c8401f;
-    --tk-accent-fg: #ffffff;
-    --tk-bg: #ffffff;
-    --tk-fg: #2a1712;
-    --tk-muted: #6f625d;
-    --tk-border: #eadcd5;
-    --tk-surface: #fbefe9;
+       colour, its surface, its radius, its font. Dark text on the accent is
+       what the widget's own dark theme does too. */
+    --tk-accent: #45c9a5;
+    --tk-accent-fg: #06201a;
+    --tk-bg: #152123;
+    --tk-fg: #e6f0ef;
+    --tk-muted: #93a9a8;
+    --tk-border: #2a3b3d;
+    --tk-surface: #1d2c2e;
     --tk-r: 12px;
     position: absolute;
     right: 0;
@@ -501,7 +504,7 @@
     border-radius: 50%;
     background: var(--tk-accent);
     color: var(--tk-accent-fg);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
     opacity: var(--launch);
     transform: scale(calc(0.8 + 0.2 * var(--launch)));
   }
@@ -532,7 +535,7 @@
     background: var(--tk-bg);
     border: 1px solid var(--tk-border);
     border-radius: var(--tk-r);
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.22);
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
     overflow: hidden;
     opacity: var(--open);
     transform: translateY(calc((1 - var(--open)) * 8px));
